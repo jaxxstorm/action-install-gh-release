@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@types/lodash": "4.17.24",
+    "@types/lodash": "4.17.28",
     "@types/node": "26.6.6",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vercel/ncc": "0.45.0",
