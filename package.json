@@ -26,6 +26,7 @@
     "@actions/cache": "^6.0.0",
     "@actions/exec": "^3.0.0",
     "@actions/github": "^9.0.0",
+    "@actions/glob": "file:./src/cache-glob",
     "@actions/tool-cache": "^4.0.0",
     "@octokit/core": "^7.0.6",
     "@octokit/plugin-throttling": "^11.0.3",
@@ -52,7 +53,7 @@
   },
   "overrides": {
     "@actions/cache": {
-      "@actions/glob": "0.6.1"
+      "@actions/glob": "$@actions/glob"
     },
     "minimatch@>=7 <11.0.11": "11.0.11"
   }

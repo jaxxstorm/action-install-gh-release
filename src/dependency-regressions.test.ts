@@ -15,6 +15,10 @@ it("preserves cache glob matching with the patched dependency tree", async () =>
         const matches: string[] = await resolvePaths([`${root}/**/*`, `!${root}/**/*.log`]);
         const workspace = process.env.GITHUB_WORKSPACE ?? process.cwd();
         const relative = (name: string) => path.relative(workspace, path.join(root, "nested", name)).split(path.sep).join("/");
+        await fs.mkdir(path.join(root, "nested", "[ab]"));
+        await fs.mkdir(path.join(root, "nested", "a"));
+        expect(await resolvePaths([path.join(root, "nested", "[ab]")])).toEqual([relative("[ab]")]);
+        expect(await resolvePaths([path.join(root, "nested", "[a]")])).toEqual([]);
         expect(matches).toContain(relative("tool"));
         expect(matches).not.toContain(relative("tool.log"));
     } finally {
