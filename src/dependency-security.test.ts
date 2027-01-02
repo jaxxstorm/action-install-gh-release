@@ -8,7 +8,7 @@ const lock = JSON.parse(readFileSync(new URL('../package-lock.json', import.meta
 describe('dependency security floors', () => {
   it.each([
     ['cross-spawn', [7, 1, 2]],
-    ['minimatch', [11, 0, 11]],
+    ['minimatch', [11, 0, 33]],
     ['vite', [8, 3, 7]],
   ] as const)('keeps vulnerable %s copies out of the lock and installation', (name, floor) => {
     const copies = Object.entries(lock.packages).filter(([path]) => path.endsWith(`/node_modules/${name}`) || path === `node_modules/${name}`);

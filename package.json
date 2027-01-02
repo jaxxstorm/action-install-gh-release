@@ -55,6 +55,6 @@
     "@actions/cache": {
       "@actions/glob": "$@actions/glob"
     },
-    "minimatch@>=7 <11.0.11": "11.0.11"
+    "minimatch@>=7 <11.0.33": "^11.0.33"
   }
 }
